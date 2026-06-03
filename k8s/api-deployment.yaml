@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ai-devops-api
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: ai-devops-api
+
+  template:
+    metadata:
+      labels:
+        app: ai-devops-api
+
+    spec:
+      containers:
+      - name: api
+        image: ai-devops-api:v4
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 8000

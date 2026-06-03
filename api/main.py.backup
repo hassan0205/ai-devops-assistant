@@ -1,0 +1,90 @@
+from fastapi import FastAPI
+from ollama import chat
+import json
+import traceback
+
+app = FastAPI(
+    title="AI DevOps Assistant",
+    description="Linux and DevOps Commands API",
+    version="1.0"
+)
+
+with open("commands.json") as f:
+    commands = json.load(f)
+
+
+@app.get("/")
+def home():
+    return {
+        "message": "AI DevOps Assistant"
+    }
+
+
+@app.get("/query/{topic}")
+def query(topic: str):
+    return commands.get(
+        topic.lower(),
+        {
+            "error": "Topic not found"
+        }
+    )
+
+
+@app.get("/ask/{topic}")
+def ask(topic: str):
+
+    try:
+        print("STEP 1: Request received")
+
+        cmd = commands.get(topic.lower())
+
+        print("STEP 2: Command lookup complete")
+
+        if not cmd:
+            return {
+                "error": "Topic not found"
+            }
+
+        prompt = f"""
+You are a Linux DevOps assistant.
+
+Command:
+{cmd['command']}
+
+Description:
+{cmd['description']}
+
+Explain:
+
+1. What this command does
+2. When it should be used
+3. Give a practical example
+"""
+
+        print("STEP 3: Prompt created")
+
+        response = chat(
+            model="llama3.2:3b",
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ]
+        )
+
+        print("STEP 4: Ollama response received")
+
+        return {
+            "command": cmd["command"],
+            "description": cmd["description"],
+            "answer": response.message.content
+        }
+
+    except Exception as e:
+        print("ERROR OCCURRED")
+        traceback.print_exc()
+
+        return {
+            "error": str(e)
+        }

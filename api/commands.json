@@ -1,0 +1,22 @@
+{
+  "memory": {
+    "command": "free -h",
+    "description": "Displays memory usage"
+  },
+  "disk": {
+    "command": "df -h",
+    "description": "Displays disk usage"
+  },
+  "cpu": {
+    "command": "top",
+    "description": "Displays CPU usage"
+  },
+  "docker": {
+    "command": "docker ps",
+    "description": "Shows running Docker containers"
+  },
+  "kubernetes": {
+    "command": "kubectl get pods -A",
+    "description": "Lists all Kubernetes pods"
+  }
+}
