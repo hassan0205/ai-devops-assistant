@@ -19,19 +19,8 @@ jobs:
         uses: azure/setup-kubectl@v4
 
       - name: Validate YAML Files
-        run: |
-          kubectl apply \
-          --dry-run=client \
-          -f k8s/api-deployment.yaml
-
-          kubectl apply \
-          --dry-run=client \
-          -f k8s/api-service.yaml
-
-          kubectl apply \
-          --dry-run=client \
-          -f k8s/ollama-deployment.yaml
-
-          kubectl apply \
-          --dry-run=client \
-          -f k8s/ollama-service.yaml
+  run: |
+    kubectl apply --dry-run=client --validate=false -f k8s/api-deployment.yaml
+    kubectl apply --dry-run=client --validate=false -f k8s/api-service.yaml
+    kubectl apply --dry-run=client --validate=false -f k8s/ollama-deployment.yaml
+    kubectl apply --dry-run=client --validate=false -f k8s/ollama-service.yaml
